@@ -1,3 +1,5 @@
+#if !os(WASI)
+
 //
 //  NimbleTimeIntervalTest.swift
 //  Nimble
@@ -38,3 +40,5 @@ final class NimbleTimeIntervalTest: XCTestCase {
         XCTAssertEqual((NimbleTimeInterval.nanoseconds(1) / NimbleTimeInterval.nanoseconds(1)), 1)
     }
 }
+
+#endif // #if !os(WASI)

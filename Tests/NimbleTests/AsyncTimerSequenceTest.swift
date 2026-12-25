@@ -1,3 +1,5 @@
+#if !os(WASI)
+
 import XCTest
 import Foundation
 @testable import Nimble
@@ -126,3 +128,5 @@ extension Int: NimbleIntervalProtocol {
         self
     }
 }
+
+#endif // #if !os(WASI)
