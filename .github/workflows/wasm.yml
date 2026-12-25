@@ -15,8 +15,15 @@ jobs:
   test:
     name: Test SwiftWasm
     runs-on: ubuntu-latest
+    container: swift:6.3.3-bookworm
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: swiftwasm/swiftwasm-action@eca31b966a1e65221a276d851e7f646930ddeb2f # v5.8
+      - name: Install WebAssembly Swift SDK
+        run: |
+          swift sdk install \
+            https://download.swift.org/swift-6.3.3-release/wasm-sdk/swift-6.3.3-RELEASE/swift-6.3.3-RELEASE_wasm.artifactbundle.tar.gz \
+            --checksum cabfa08b73bb8ac783927ecd15fa386e99d0c139c5f232445067bcf58379cae7
+      - name: Build and test for WebAssembly
+        run: swift test --swift-sdk swift-6.3.3-RELEASE_wasm
